@@ -152,6 +152,20 @@ app.get("/students/branch/:branchName", (req, res) => {
 
 });
 
+app.get("/students/semester/:sem", (req, res) => {
+  let sem = Number(req.params.sem);
+
+  let result = [];
+
+  for (let i = 0; i < students.length; i++) {
+    if (students[i].semester == sem) {
+      result.push(students[i]);
+    }
+  }
+
+  res.status(200).json(result);
+});
+
 
 app.listen(3000, () => {
   console.log("Server started on port 3000");
